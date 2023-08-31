@@ -154,6 +154,10 @@ scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m30s max duration
 | ExpressoTS | ▮▮▮▮▮▮▮▮▮       |
 | Nest       | ▮▮▮▮▮▮▮▮▮▮     |
 
+![image](https://github.com/expressots/expressots/assets/4088378/2ca23c89-77aa-4f77-8c6b-c172e349a293)
+
+
+
 ## Conclusion
 
 In our comparative analysis, we observed that ExpressoTS outperforms NestJS in specific metrics, while demonstrating comparable performance in others. It's crucial to note that both frameworks leverage either Expressjs or Fastify under the hood. As such, their performances are inherently interrelated and are likely to exhibit similarities.
