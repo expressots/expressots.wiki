@@ -55,11 +55,11 @@ scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m30s max duration
 | data_sent                   | -        | -        | -         | 4.8 MB    | -               | -               | -      | 79 kB/s       |
 | http_req_blocked            | 1.51 ms  | 600 ns   | 1.4 µs    | 1.14 s    | 2.8 µs          | 4.3 µs          | -      | -             |
 | http_req_connecting         | 1.48 ms  | 0 s      | 0 s       | 1.14 s    | 0 s             | 0 s             | -      | -             |
-| http_req_duration           | 6.22 ms  | 137.9 µs | 802.1 µs  | 403.08 ms | 5.2 ms          | 8.9 ms          | 59985  | 986.73/s      |
+| http_req_duration           | 6.20 ms  | 137.9 µs | 802.1 µs  | 403.08 ms | 5.2 ms          | 8.9 ms          | 59985  | 986.73/s      |
 | http_req_receiving          | 39.71 µs | 8.1 µs   | 34.1 µs   | 1.24 ms   | 57.4 µs         | 69.2 µs         | -      | -             |
 | http_req_sending            | 62.35 µs | 2.7 µs   | 5.4 µs    | 92 ms     | 17.8 µs         | 26.1 µs         | -      | -             |
 | http_req_tls_handshaking    | 0 s      | 0 s      | 0 s       | 0 s       | 0 s             | 0 s             | -      | -             |
-| http_req_waiting            | 6.12 ms  | 108.2 µs | 757.79 µs | 402.85 ms | 5.15 ms         | 8.84 ms         | -      | -             |
+| http_req_waiting            | 6.12 ms  | 108.2 µs | 757.79 µs | 402.85 ms | 2.93 ms         | 6.25 ms         | -      | -             |
 | http_reqs                   | -        | -        | -         | -         | -               | -               | 59985  | 986.73/s      |
 | iteration_duration          | 1 s      | 1 s      | 1 s       | 2.15 s    | 1 s             | 1 s             | 59985  | 986.73/s      |
 | vus                         | -        | 395      | -         | 1000      | -               | -               | 395    | -             |
@@ -77,7 +77,7 @@ scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m30s max duration
 | http_req_receiving          | 47.09 µs | 9.9 µs  | 44.6 µs | 5.07 ms   | 69.9 µs         | 81.69 µs        | -      | -             |
 | http_req_sending            | 84.43 µs | 2.8 µs  | 7.6 µs  | 32.21 ms  | 20.6 µs         | 27.7 µs         | -      | -             |
 | http_req_tls_handshaking    | 0 s      | 0 s     | 0 s     | 0 s       | 0 s             | 0 s             | -      | -             |
-| http_req_waiting            | 6.74 ms  | 145 µs  | 839.5 µs| 506.42 ms | 2.93 ms         | 6.25 ms         | -      | -             |
+| http_req_waiting            | 6.74 ms  | 145 µs  | 839.5 µs| 506.42 ms | 5.15 ms         | 6.84 ms         | -      | -             |
 | http_reqs                   | -        | -       | -       | -         | -               | -               | 59959  | 983.43/s      |
 | iteration_duration          | 1 s      | 1 s     | 1 s     | 2.24 s    | 1 s             | 1 s             | 59959  | 983.43/s      |
 | vus                         | -        | 668     | -       | 1000      | -               | -               | 668    | -             |
@@ -131,7 +131,7 @@ scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m30s max duration
 |------------|-----------------------|----------------------|-----------------------|----------------------|----------------------|-------|--------------|
 | Fastify    | 3.81                  | 497.9                | 201.49                | 2.63                 | 4.66                 | 60000 | 990.43       |
 | ExpressJs  | 5.78                  | 792.7                | 298.9                 | 5.65                 | 11.34                | 60000 | 987.59       |
-| ExpressoTS | 6.22                  | 802.1                | 403.08                | 2.99                 | 6.32                 | 59985 | 986.73       |
+| ExpressoTS | 6.20                  | 802.1                | 403.08                | 2.99                 | 6.32                 | 59985 | 986.73       |
 | NestJs     | 6.88                  | 895                  | 506.51                | 5.2                  | 8.9                  | 59959 | 983.43       
 
 ### Performance Graphs
