@@ -1,4 +1,4 @@
-# Welcome to ExpressoTS Technical Documentation
+# Welcome to ExpressoTS Technical Documentation 🐎
 This wiki is a repository of knowledge for the ExpressoTS framework — your comprehensive guide to mastering the intricacies and leveraging the full potential of ExpressoTS. This wiki is dedicated to providing developers with an in-depth technical understanding of the framework, from foundational concepts to advanced usage.
 
 ## Inside, You Will Discover:
