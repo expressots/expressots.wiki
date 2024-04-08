@@ -24,4 +24,5 @@
 2. [Code Conventions]()
 4. [ExpressoTS Core code overview]()
 5. [How to contribute]()
+6. [Project Benchmark](https://github.com/expressots/expressots/wiki/Benchmark)
 
