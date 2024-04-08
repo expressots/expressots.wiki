@@ -1,0 +1,1 @@
+MIT Licensed © 2021-2024 [Richard Zampieri](https://www.linkedin.com/in/richardzampieri/)
