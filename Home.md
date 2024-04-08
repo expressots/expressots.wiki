@@ -11,4 +11,4 @@ This wiki is a repository of knowledge for the ExpressoTS framework — your com
 
 > **Whether you're starting your journey with ExpressoTS or looking to deepen your existing expertise, this wiki is your gateway to becoming an ExpressoTS maestro. Explore, learn, and contribute to the ever-evolving landscape of this robust TypeScript framework.**
 
-### **[Table of Contents](https://github.com/expressots/expressots/wiki/Table-of-Contents)**
+### **[Table of Contents](#Table-of-Contents)**
