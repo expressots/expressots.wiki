@@ -10,3 +10,5 @@ This wiki is a repository of knowledge for the ExpressoTS framework — your com
 - **Tutorials and Technical Videos**: Access a curated selection of video content that breaks down complex topics into digestible, easy-to-understand guides, enhancing your hands-on experience with the framework.
 
 > **Whether you're starting your journey with ExpressoTS or looking to deepen your existing expertise, this wiki is your gateway to becoming an ExpressoTS maestro. Explore, learn, and contribute to the ever-evolving landscape of this robust TypeScript framework.**
+
+### **[Go to Summary]()**
