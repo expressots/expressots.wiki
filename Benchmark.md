@@ -2,6 +2,8 @@
 
 Two measurements of ExpressoTS. The harnesses, the tasks and every recorded run are in [expressots/benchmark](https://github.com/expressots/benchmark), so anyone can run them again.
 
+We are working to improve the framework: to be token efficient for coding agents, more secure and more performant. These measurements show where it stands today.
+
 | Measurement | Question | Status |
 | --- | --- | --- |
 | [Agent benchmark](#agent-benchmark) | Does a release make the framework easier for a coding agent to work with? | First run: 2 Dec 2026 |
@@ -76,7 +78,7 @@ The servers, the runner and every recorded round are in [`http`](https://github.
 
 ## HTTP comparison, 2024
 
-> Kept as it was published in 2024. That test sent every server about 1,000 requests a second, so all of them show the same request rate and it could not tell how many requests each can serve. The [2026 measurement](#http-comparison-2026) can, and it does not support the conclusion below that ExpressoTS outperforms NestJS.
+> The 2024 comparison, kept for the record. That test sent every server about 1,000 requests a second, so all of them show the same request rate and it could not tell how many requests each can serve. The [2026 measurement](#http-comparison-2026) can.
 
 ### Methodology
 
@@ -238,7 +240,7 @@ scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m30s max duration
 
 ### Conclusion
 
-In our comparative analysis, we observed that ExpressoTS outperforms NestJS in specific metrics, while demonstrating comparable performance in others. It's crucial to note that both frameworks leverage either Expressjs or Fastify under the hood. As such, their performances are inherently interrelated and are likely to exhibit similarities.
+It's crucial to note that both frameworks leverage either Expressjs or Fastify under the hood. As such, their performances are inherently interrelated and are likely to exhibit similarities.
 
 However, our intent is not to crown one framework as categorically superior to the other. Each framework comes with its own set of trade-offs, encapsulating both advantages and intrinsic costs. As you integrate more advanced functionalities or abstraction layers to simplify development processes, the performance characteristics may shift. What we aim to highlight is the importance of finding an optimal balance between performance and usability—this equilibrium is what defines an exceptional framework.
 
