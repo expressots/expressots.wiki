@@ -1,20 +1,68 @@
-# ExpressoTS Performance Benchmark
+# ExpressoTS Benchmark
 
-## Methodology
+Two measurements of ExpressoTS. The harnesses, the tasks and every recorded run are in [expressots/benchmark](https://github.com/expressots/benchmark), so anyone can run them again.
 
-### Objective
+| Measurement | Question | Status |
+| --- | --- | --- |
+| [Agent benchmark](#agent-benchmark) | Does a release make the framework easier for a coding agent to work with? | First run: 2 Dec 2026 |
+| [HTTP comparison](#http-comparison-2024) | How fast does ExpressoTS answer requests, next to Fastify, Express and NestJS? | 2024 figures below; a new measurement is being prepared |
+
+## Agent benchmark
+
+An agent is given a small ExpressoTS project with one mistake in it and a one-sentence task, such as "POST /api/users answers 500. Fix it." A check the agent cannot see is run against the finished application and decides whether it succeeded. The same agent does the same tasks on two versions of the framework.
+
+### First run: 4.3.1 against a build of 4.4.0
+
+Claude Code solved every task on both versions. On the build of 4.4.0 it needed half the model turns and a third of the tokens, and most of that difference comes from one task.
+
+| | 4.3.1 | 4.4.0 build | Change |
+| --- | --- | --- | --- |
+| Runs passed | 15 of 15 | 15 of 15 | none |
+| Model turns, all runs | 130 | 66 | -49% |
+| Tokens, all runs | 4,947,980 | 1,659,713 | -66% |
+| Cost, all runs | $2.45 | $1.24 | -49% |
+
+By task, medians of three runs:
+
+| Task: the mistake in the project | Turns, 4.3.1 | Turns, 4.4.0 | Tokens, 4.3.1 | Tokens, 4.4.0 |
+| --- | --- | --- | --- | --- |
+| The body's validation rules are not applied | 24 | 4 | 1,253,721 | 110,065 |
+| No body parser is registered | 5 | 4 | 128,658 | 99,559 |
+| A constructor parameter has no `@inject` | 5 | 4 | 133,777 | 101,937 |
+| A dependency is injected and nothing provides it | 6 | 5 | 132,590 | 130,958 |
+| A controller is in no module | 4 | 4 | 95,739 | 99,569 |
+
+- **One task carries most of it.** In 4.3.1 the framework could not load class-validator, so validation written the documented way did nothing. The agent found that and worked around it, in 16 to 26 turns. 4.4.0 fixes the fault, and the same task took 4 to 7.
+- **Three tasks are one turn shorter.** With three runs each, that is a direction and not a measurement.
+- **One task is the same.**
+
+What was run: Claude Code 2.1.334 with `claude-sonnet-5-5`, inside a sandbox that hides everything but the project. ExpressoTS 4.3.1 from npm, and 4.4.0 as a build of `main` at commit `6f73411d`, before its release. Five tasks, three runs each, on each version.
+
+What this does not show:
+
+- **Nothing about success rate.** Every run passed. These tasks are too easy for this model to separate the versions by whether the agent succeeds, only by how much work it took.
+- **Nothing about other agents or models.**
+- **Not a release result.** It will be run again on the published 4.4.0.
+
+The notes on the run, the per-task summary and all 30 run records are in [`agent/results`](https://github.com/expressots/benchmark/tree/main/agent/results).
+
+## HTTP comparison, 2024
+
+### Methodology
+
+#### Objective
 The primary objective of this comparison is to evaluate the performance, scalability, and reliability of four API frameworks under consideration. By analyzing key metrics, we aim to provide a data-backed report that will guide the decision-making process for adopting a framework for our next project.
 
-### Tools and Setup
+#### Tools and Setup
 The performance testing is executed using the [k6 library from Grafana](https://k6.io/), a powerful tool that allows for distributed load testing with detailed real-time insights. It is known for its ability to simulate complex scenarios and varied traffic patterns, making it a go-to choice for API testing.
 
-### Hardware Specification
+#### Hardware Specification
 The tests are conducted on a machine equipped with an Intel with 8 cores running at 4.20 GHz and 32GB RAM. This ensures that the tests themselves are not bottlenecked by hardware limitations, providing a fair testing ground for the evaluated frameworks.
 
-### OS
+#### OS
 Ubuntu 20.04.5 running on Windows Subsystem
 
-### Frameworks & HTTP Servers
+#### Frameworks & HTTP Servers
 Frameworks/HTTP servers to be compared.
 
 - ExpressoTS (Framework)
@@ -22,7 +70,7 @@ Frameworks/HTTP servers to be compared.
 - Expressjs (HTTP Server)
 - Fastify (HTTP Server)
 
-### Metrics
+#### Metrics
 We have chosen several key metrics to provide a comprehensive view of how each framework performs under load, as well as its efficiency and reliability.
 
 - `http_req_duration`: The total time taken for a request to complete from the client's perspective. It is the sum of `http_req_connecting`, `http_req_sending`, `http_req_waiting`, and `http_req_receiving`. It measures how long it takes to make an HTTP request, and it's one of the most critical indicators of the API's performance.
@@ -44,7 +92,7 @@ We have chosen several key metrics to provide a comprehensive view of how each f
 
 - `iteration_duration`: This is the total time taken for one full iteration of the script to be executed, including any setup and teardown functions. It gives you an idea of how long each user simulated by k6 takes to go through the scripted actions.
 
-### Benchmark
+#### Benchmark
 scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m30s max duration
 
 **ExpressoTS**
@@ -125,7 +173,7 @@ scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m30s max duration
 | vus                         | -        | -        | -         | max=1000   | -               | -               | 1000   | min=1000      |
 | vus_max                     | -        | -        | -         | max=1000   | -               | -               | 1000   | min=1000      |
 
-## Comparison
+### Comparison
 
 | Framework  | Average Duration (ms) | Median Duration (µs) | Maximum Duration (ms) | 90th Percentile (ms) | 95th Percentile (ms) | Count | Rate (req/s) |
 |------------|-----------------------|----------------------|-----------------------|----------------------|----------------------|-------|--------------|
@@ -134,7 +182,7 @@ scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m30s max duration
 | ExpressoTS | 6.20                  | 802.1                | 403.08                | 2.93                 | 6.25                 | 59985 | 986.73       |
 | NestJs     | 6.88                  | 895                  | 506.51                | 5.15                 | 6.84                 | 59959 | 983.43       
 
-### Performance Graphs
+#### Performance Graphs
 
 **Request Rate**
 
@@ -158,7 +206,7 @@ scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m30s max duration
 
 
 
-## Conclusion
+### Conclusion
 
 In our comparative analysis, we observed that ExpressoTS outperforms NestJS in specific metrics, while demonstrating comparable performance in others. It's crucial to note that both frameworks leverage either Expressjs or Fastify under the hood. As such, their performances are inherently interrelated and are likely to exhibit similarities.
 
@@ -168,7 +216,7 @@ Moreover, while performance is undeniably a critical metric, it is by no means t
 
 In conclusion, making an informed choice of a framework involves a nuanced understanding of the unique requirements of your project and how each tool can best meet those needs. It is this multifaceted approach to framework selection that leads to sustainable and efficient application development.
 
-## References
+### References
 
 - Benchmark source code can be found here: [Benchmark](https://github.com/expressots/expressots/tree/main/benchmark)
 
