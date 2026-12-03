@@ -5,7 +5,7 @@ Two measurements of ExpressoTS. The harnesses, the tasks and every recorded run 
 | Measurement | Question | Status |
 | --- | --- | --- |
 | [Agent benchmark](#agent-benchmark) | Does a release make the framework easier for a coding agent to work with? | First run: 2 Dec 2026 |
-| [HTTP comparison](#http-comparison-2024) | How fast does ExpressoTS answer requests, next to Fastify, Express and NestJS? | 2024 figures below; a new measurement is being prepared |
+| [HTTP comparison](#http-comparison-2026) | How fast does ExpressoTS answer requests, next to Fastify, Express and NestJS? | Measured 3 Dec 2026; the [2024 comparison](#http-comparison-2024) is kept below |
 
 ## Agent benchmark
 
@@ -46,7 +46,37 @@ What this does not show:
 
 The notes on the run, the per-task summary and all 30 run records are in [`agent/results`](https://github.com/expressots/benchmark/tree/main/agent/results).
 
+## HTTP comparison, 2026
+
+ExpressoTS's controllers served 5,835 requests a second on 4.3.1 and 7,060 on a build of 4.4.0, 21% more. That takes them from 22.0% behind NestJS to 6.5% behind. `micro()`, the framework's functional API, is level with NestJS on both.
+
+Five servers answer `GET /hello` with the same small JSON object. Requests per second with 100 connections sending as fast as they are answered:
+
+| Server | With ExpressoTS 4.3.1 | With the build of 4.4.0 |
+| --- | --- | --- |
+| Fastify 5.12.8 | 40,493 | 41,317 |
+| Express 5.2.1 | 8,780 | 8,817 |
+| ExpressoTS `micro()` | 7,482 | 7,646 |
+| NestJS 12.6.3 | 7,477 | 7,548 |
+| ExpressoTS, controllers | 5,835 | 7,060 |
+
+- **What changed in 4.4.0** is the path a request takes to a controller. The framework wrote five fields onto every request object, which slows every later read of it, and repeated for each request work it can do once. Both are gone ([#1033](https://github.com/expressots/expressots/pull/1033)). Nothing changes for an application.
+- **The controllers are still behind NestJS, by 6.5%, and behind Express by 20%.** Most of what is left is the design: ExpressoTS makes a container and a controller instance for every request.
+- **Fastify leads by a wide margin.** ExpressoTS and NestJS, as measured here, both run on Express.
+
+What was run: autocannon 9.0.0 on the same machine as the servers, three rounds of 20 seconds per server, medians. One process per server, `NODE_ENV=production`, logging off. Intel Core i7-9750H, Node 22.22.1. ExpressoTS 4.3.1 from npm, and 4.4.0 as a build of `main` at commit `aedfcb4f`, before its release.
+
+What this does not show:
+
+- **Not an application.** One route returning a small object measures the framework's own request path. An application spends most of its time in its database, its validation and its own code.
+- **Not a deployment.** The load generator shares the machine with the servers, so the figures compare the servers with each other and predict nothing about a deployment.
+- **Not a release result.** It will be run again on the published 4.4.0.
+
+The servers, the runner and every recorded round are in [`http`](https://github.com/expressots/benchmark/tree/main/http), with [the notes on this measurement](https://github.com/expressots/benchmark/blob/main/http/results/2026-12-03-request-path.md).
+
 ## HTTP comparison, 2024
+
+> Kept as it was published in 2024. That test sent every server about 1,000 requests a second, so all of them show the same request rate and it could not tell how many requests each can serve. The [2026 measurement](#http-comparison-2026) can, and it does not support the conclusion below that ExpressoTS outperforms NestJS.
 
 ### Methodology
 
