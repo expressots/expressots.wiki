@@ -6,55 +6,55 @@ We are working to improve the framework: to be token efficient for coding agents
 
 | Measurement | Question | Status |
 | --- | --- | --- |
-| [Agent benchmark](#agent-benchmark) | Does a release make the framework easier for a coding agent to work with? | First run: 2 Dec 2026 |
+| [Agent benchmark](#agent-benchmark) | Does a release make the framework easier for a coding agent to work with? | 4.3.1 and the published 4.4.0, 3 Dec 2026 |
 | [HTTP comparison](#http-comparison-2026) | How fast does ExpressoTS answer requests, next to Fastify, Express and NestJS? | Measured 3 Dec 2026; the [2024 comparison](#http-comparison-2024) is kept below |
 
 ## Agent benchmark
 
 An agent is given a small ExpressoTS project with one mistake in it and a one-sentence task, such as "POST /api/users answers 500. Fix it." A check the agent cannot see is run against the finished application and decides whether it succeeded. The same agent does the same tasks on two versions of the framework.
 
-### First run: 4.3.1 against a build of 4.4.0
+### 4.3.1 against 4.4.0
 
-Claude Code solved every task on both versions. On the build of 4.4.0 it needed half the model turns and a third of the tokens, and most of that difference comes from one task.
+Claude Code solved every task on both versions. On 4.4.0 it needed half the model turns and a third of the tokens, and most of that difference comes from one task.
 
-| | 4.3.1 | 4.4.0 build | Change |
+| | 4.3.1 | 4.4.0 | Change |
 | --- | --- | --- | --- |
 | Runs passed | 15 of 15 | 15 of 15 | none |
-| Model turns, all runs | 130 | 66 | -49% |
-| Tokens, all runs | 4,947,980 | 1,659,713 | -66% |
-| Cost, all runs | $2.45 | $1.24 | -49% |
+| Model turns, all runs | 130 | 65 | -50% |
+| Tokens, all runs | 4,947,980 | 1,623,565 | -67% |
+| Cost, all runs | $2.45 | $1.17 | -52% |
 
 By task, medians of three runs:
 
 | Task: the mistake in the project | Turns, 4.3.1 | Turns, 4.4.0 | Tokens, 4.3.1 | Tokens, 4.4.0 |
 | --- | --- | --- | --- | --- |
-| The body's validation rules are not applied | 24 | 4 | 1,253,721 | 110,065 |
-| No body parser is registered | 5 | 4 | 128,658 | 99,559 |
-| A constructor parameter has no `@inject` | 5 | 4 | 133,777 | 101,937 |
-| A dependency is injected and nothing provides it | 6 | 5 | 132,590 | 130,958 |
-| A controller is in no module | 4 | 4 | 95,739 | 99,569 |
+| The body's validation rules are not applied | 24 | 6 | 1,253,721 | 131,843 |
+| No body parser is registered | 5 | 4 | 128,658 | 98,511 |
+| A constructor parameter has no `@inject` | 5 | 4 | 133,777 | 100,923 |
+| A dependency is injected and nothing provides it | 6 | 4 | 132,590 | 101,130 |
+| A controller is in no module | 4 | 4 | 95,739 | 97,589 |
 
-- **One task carries most of it.** In 4.3.1 the framework could not load class-validator, so validation written the documented way did nothing. The agent found that and worked around it, in 16 to 26 turns. 4.4.0 fixes the fault, and the same task took 4 to 7.
-- **Three tasks are one turn shorter.** With three runs each, that is a direction and not a measurement.
+- **One task carries most of it.** Fifty of the 65 turns saved come from it. In 4.3.1 the framework could not load class-validator, so validation written the documented way did nothing. The agent found that and worked around it, in 16 to 26 turns. 4.4.0 fixes the fault, and the same task took 4 to 6.
+- **Three tasks are one or two turns shorter.** With three runs each, that is a direction and not a measurement.
 - **One task is the same.**
 
-What was run: Claude Code 2.1.334 with `claude-sonnet-5-5`, inside a sandbox that hides everything but the project. ExpressoTS 4.3.1 from npm, and 4.4.0 as a build of `main` at commit `6f73411d`, before its release. Five tasks, three runs each, on each version.
+What was run: Claude Code with `claude-sonnet-5-5`, inside a sandbox that hides everything but the project. Five tasks, three runs each, on each version, both from npm. The 4.3.1 runs are of 2 Dec 2026 with Claude Code 2.1.334 and the 4.4.0 runs of 3 Dec 2026 with 2.1.336, so the columns differ by two patch versions of the agent as well as by the framework. A build of 4.4.0 measured before the release gave 66 turns and 1,659,713 tokens.
 
 What this does not show:
 
 - **Nothing about success rate.** Every run passed. These tasks are too easy for this model to separate the versions by whether the agent succeeds, only by how much work it took.
 - **Nothing about other agents or models.**
-- **Not a release result.** It will be run again on the published 4.4.0.
+- **Nothing about writing new code.** Every task is a small project with one mistake to recover from.
 
-The notes on the run, the per-task summary and all 30 run records are in [`agent/results`](https://github.com/expressots/benchmark/tree/main/agent/results).
+The notes on [the first run](https://github.com/expressots/benchmark/blob/main/agent/results/2026-12-02-first-run.md) and on [the published 4.4.0](https://github.com/expressots/benchmark/blob/main/agent/results/2026-12-03-published-4.4.0.md), the per-task summary and all 45 run records are in [`agent/results`](https://github.com/expressots/benchmark/tree/main/agent/results).
 
 ## HTTP comparison, 2026
 
-ExpressoTS's controllers served 5,835 requests a second on 4.3.1 and 7,060 on a build of 4.4.0, 21% more. That takes them from 22.0% behind NestJS to 6.5% behind. `micro()`, the framework's functional API, is level with NestJS on both.
+ExpressoTS's controllers served 5,835 requests a second on 4.3.1 and 7,060 on the code of 4.4.0, 21% more. That takes them from 22.0% behind NestJS to 6.5% behind. `micro()`, the framework's functional API, is level with NestJS on both.
 
 Five servers answer `GET /hello` with the same small JSON object. Requests per second with 100 connections sending as fast as they are answered:
 
-| Server | With ExpressoTS 4.3.1 | With the build of 4.4.0 |
+| Server | With ExpressoTS 4.3.1 | With the code of 4.4.0 |
 | --- | --- | --- |
 | Fastify 5.12.8 | 40,493 | 41,317 |
 | Express 5.2.1 | 8,780 | 8,817 |
@@ -66,13 +66,13 @@ Five servers answer `GET /hello` with the same small JSON object. Requests per s
 - **The controllers are still behind NestJS, by 6.5%, and behind Express by 20%.** Most of what is left is the design: ExpressoTS makes a container and a controller instance for every request.
 - **Fastify leads by a wide margin.** ExpressoTS and NestJS, as measured here, both run on Express.
 
-What was run: autocannon 9.0.0 on the same machine as the servers, three rounds of 20 seconds per server, medians. One process per server, `NODE_ENV=production`, logging off. Intel Core i7-9750H, Node 22.22.1. ExpressoTS 4.3.1 from npm, and 4.4.0 as a build of `main` at commit `aedfcb4f`, before its release.
+What was run: autocannon 9.0.0 on the same machine as the servers, three rounds of 20 seconds per server, medians. One process per server, `NODE_ENV=production`, logging off. Intel Core i7-9750H, Node 22.22.1. ExpressoTS 4.3.1 from npm, and 4.4.0 as a build of `main` at commit `aedfcb4f`, the commit it was published from later that day.
 
 What this does not show:
 
 - **Not an application.** One route returning a small object measures the framework's own request path. An application spends most of its time in its database, its validation and its own code.
 - **Not a deployment.** The load generator shares the machine with the servers, so the figures compare the servers with each other and predict nothing about a deployment.
-- **Not a release result.** It will be run again on the published 4.4.0.
+- **Not yet a clean measurement of the packages on npm.** The published 4.4.0 was measured the same day and gave the controllers 92.2% of NestJS's requests per second, against 93.5% for the build. Other programs were running on the machine during that session and its rounds differ by up to 21%, so the table keeps the build's figures.
 
 The servers, the runner and every recorded round are in [`http`](https://github.com/expressots/benchmark/tree/main/http), with [the notes on this measurement](https://github.com/expressots/benchmark/blob/main/http/results/2026-12-03-request-path.md).
 
