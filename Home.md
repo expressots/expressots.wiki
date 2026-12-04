@@ -1,14 +1,31 @@
-# Welcome to ExpressoTS Technical Documentation 🐎
-This wiki is a repository of knowledge for the ExpressoTS framework — your comprehensive guide to mastering the intricacies and leveraging the full potential of ExpressoTS. This wiki is dedicated to providing developers with an in-depth technical understanding of the framework, from foundational concepts to advanced usage.
+# ExpressoTS wiki
 
-## Inside, You Will Discover:
-- **Roadmap**: Stay informed about the upcoming features and enhancements planned for ExpressoTS. Learn about the direction in which the framework is heading and what new capabilities are on the horizon.
-- **Architecture**: Delve into the design philosophy behind ExpressoTS. Understand the structural components that make up the framework and how they interact to provide a seamless development experience.
-- **Design Decisions**: Gain insight into the rationale behind key decisions in the framework's development. This section sheds light on the 'whys' and 'hows' of the features and their implementations.
-- **Coding Conventions**: Ensure your code is not only functional but also consistent and maintainable by following the established coding standards and practices for ExpressoTS.
-- **Tools**: Get to know the suite of tools and libraries that complement the ExpressoTS framework. Learn how to integrate and utilize these tools to enhance your development workflow.
-- **Tutorials and Technical Videos**: Access a curated selection of video content that breaks down complex topics into digestible, easy-to-understand guides, enhancing your hands-on experience with the framework.
+ExpressoTS is a TypeScript framework for building server-side applications, and it is being shaped into the framework coding agents work with best: errors that say what to change, an application an agent can check and inspect without starting it, and measurements that show whether a release helped.
 
-> **Whether you're starting your journey with ExpressoTS or looking to deepen your existing expertise, this wiki is your gateway to becoming an ExpressoTS maestro. Explore, learn, and contribute to the ever-evolving landscape of this robust TypeScript framework.**
+This wiki holds what the [documentation](https://doc.expresso-ts.com) does not: where the project is going, how it is built, how it is released, and how it measures itself. To learn to use the framework, start with the documentation.
 
-### **[Table of Contents](https://github.com/expressots/expressots/wiki/Table-of-Contents)**
+**Latest release: 4.5.0** (4 December 2026). It adds [`@expressots/micro`](https://doc.expresso-ts.com/docs/guides/micro-runtime), a runtime built on the Fetch API: tested on Node and Cloudflare Workers, and written for any runtime that has the Fetch API, such as Vercel Edge, Deno and Bun. See the [release notes](https://doc.expresso-ts.com/docs/prologue/release).
+
+## Pages
+
+| Page | What it covers |
+| --- | --- |
+| [Roadmap](Roadmap) | 4.4 to 5.0: what each release is for, what has shipped, the decisions still open, and the benchmark gate before 5.0 |
+| [Architecture](Architecture) | The packages and how they fit, the three ways to write an application, errors and their codes, the tools for agents and CI, Studio |
+| [Benchmark](Benchmark) | How a coding agent fares on each release, and how fast ExpressoTS answers requests next to Fastify, Express and NestJS |
+| [Release process](Release-process) | Changesets, the checks a change must pass, what `pnpm release` does, and what happens after a release |
+
+The same list is in the sidebar of every page and in the [Table of Contents](Table-of-Contents).
+
+## Elsewhere
+
+| Where | What |
+| --- | --- |
+| [doc.expresso-ts.com](https://doc.expresso-ts.com) | The documentation: guides, the CLI, error codes, upgrade notes |
+| [expressots/expressots](https://github.com/expressots/expressots) | The framework: every package, the templates, the examples |
+| [expressots/benchmark](https://github.com/expressots/benchmark) | The agent benchmark and the HTTP comparison, with every recorded run |
+| [expressots/expresso-site-doc](https://github.com/expressots/expresso-site-doc) | The documentation's source |
+| [expressots/templates](https://github.com/expressots/templates) | The project templates `expressots new` downloads, tagged per release |
+| [Issues](https://github.com/expressots/expressots/issues) and [Discussions](https://github.com/expressots/expressots/discussions) | Bugs, proposals and questions |
+
+To contribute, read [CONTRIBUTING.md](https://github.com/expressots/expressots/blob/main/CONTRIBUTING.md) and the [Release process](Release-process) page.

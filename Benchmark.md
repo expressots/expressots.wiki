@@ -6,14 +6,14 @@ We are working to improve the framework: to be token efficient for coding agents
 
 | Measurement | Question | Status |
 | --- | --- | --- |
-| [Agent benchmark](#agent-benchmark) | Does a release make the framework easier for a coding agent to work with? | 4.3.1 and the published 4.4.0, 3 Dec 2026 |
+| [Agent benchmark](#agent-benchmark) | Does a release make the framework easier for a coding agent to work with? | Recovery tasks: 4.3.1 and 4.4.0. Build tasks with two agents: 4.3.1 and 4.4.1. 3 Dec 2026 |
 | [HTTP comparison](#http-comparison-2026) | How fast does ExpressoTS answer requests, next to Fastify, Express and NestJS? | Measured 3 Dec 2026; the [2024 comparison](#http-comparison-2024) is kept below |
 
 ## Agent benchmark
 
-An agent is given a small ExpressoTS project with one mistake in it and a one-sentence task, such as "POST /api/users answers 500. Fix it." A check the agent cannot see is run against the finished application and decides whether it succeeded. The same agent does the same tasks on two versions of the framework.
+An agent is given a small ExpressoTS project and a short task, the way a person would ask for it. In the **recovery** tasks the project has one mistake in it ("POST /api/users answers 500. Fix it."); in the **build** tasks the agent adds a feature ("Add PATCH /api/users/:id ..."). A check the agent cannot see is run against the finished application and decides whether it succeeded. The same agent does the same tasks on two versions of the framework.
 
-### 4.3.1 against 4.4.0
+### Recovering from mistakes: 4.3.1 against 4.4.0
 
 Claude Code solved every task on both versions. On 4.4.0 it needed half the model turns and a third of the tokens, and most of that difference comes from one task.
 
@@ -44,9 +44,43 @@ What this does not show:
 
 - **Nothing about success rate.** Every run passed. These tasks are too easy for this model to separate the versions by whether the agent succeeds, only by how much work it took.
 - **Nothing about other agents or models.**
-- **Nothing about writing new code.** Every task is a small project with one mistake to recover from.
+- **Nothing about writing new code.** Every task is a small project with one mistake to recover from; the build tasks below are the agent writing something.
 
-The notes on [the first run](https://github.com/expressots/benchmark/blob/main/agent/results/2026-12-02-first-run.md) and on [the published 4.4.0](https://github.com/expressots/benchmark/blob/main/agent/results/2026-12-03-published-4.4.0.md), the per-task summary and all 45 run records are in [`agent/results`](https://github.com/expressots/benchmark/tree/main/agent/results).
+The notes on [the first run](https://github.com/expressots/benchmark/blob/main/agent/results/2026-12-02-first-run.md) and on [the published 4.4.0](https://github.com/expressots/benchmark/blob/main/agent/results/2026-12-03-published-4.4.0.md), the per-task summary and the 45 run records of these tasks are in [`agent/results`](https://github.com/expressots/benchmark/tree/main/agent/results).
+
+### Building features, two agents: 4.3.1 against 4.4.1
+
+Three tasks where the agent adds a feature rather than fixes a planted mistake: an update endpoint whose body must be validated, an audit log wired through the container into a service and a new controller, and creating users only with an API key. The check tests every rule the prompt states, so a partial answer fails. Two agents, three runs per task and version.
+
+Claude Code did the same work on 4.4.1 with 15% fewer turns and 22% fewer tokens. Codex took more of both on 4.4.1. Every run passed but one, and that one failed in the harness, not in the agent's code.
+
+| | Claude Code, 4.3.1 | Claude Code, 4.4.1 | Codex, 4.3.1 | Codex, 4.4.1 |
+| --- | --- | --- | --- | --- |
+| Runs passed | 9 of 9 | 9 of 9 | 9 of 9 | 8 of 9 |
+| Turns, all runs | 87 | 74 | 100 | 118 |
+| Tokens, all runs | 3,030,128 | 2,350,971 | 2,229,227 | 2,709,556 |
+| Cost, all runs | $2.04 | $1.60 | not reported | not reported |
+
+By task, medians of three runs, with the range of turns:
+
+| Task | Agent | Turns, 4.3.1 | Turns, 4.4.1 | Tokens, 4.3.1 | Tokens, 4.4.1 |
+| --- | --- | --- | --- | --- | --- |
+| An update endpoint with a validated body | Claude Code | 13 (12–18) | 10 (10–13) | 599,937 | 379,387 |
+| | Codex | 14 (11–14) | 17 (16–18) | 367,272 | 433,440 |
+| An audit log through the container | Claude Code | 5 (5–6) | 5 (5–6) | 130,846 | 137,176 |
+| | Codex | 7 (7–9) | 8 (6–11) | 131,351 | 212,449 |
+| Creating users only with an API key | Claude Code | 10 (7–11) | 7 (6–12) | 262,211 | 214,993 |
+| | Codex | 13 (9–16) | 13 (12–17) | 251,634 | 251,050 |
+
+- **The tasks still do not fail.** They were written so that an agent could fail them, and none of these did, so they separate the versions by effort only. Tasks agents do fail are the next work: the gate before 5.0 is judged on pass rate first (see the [Roadmap](Roadmap)).
+- **For Claude Code, the update endpoint carries most of the difference.** On 4.4.1 all three runs validated the body with the framework's `@validatedBody`; on 4.3.1 none did, and each wrote its validation another way.
+- **For Codex, 4.4.1 took more**, most of it on the update endpoint and the audit log. With three runs per cell this is a direction and not a measurement, but it is the first result in which 4.4 did not help an agent.
+- **Turns do not compare across agents.** Claude Code counts its model turns; Codex reports none, so its turns are its commands and edits plus the final answer.
+- **The failed run.** In one Codex run on 4.4.1 the finished application did not answer the harness within 45 seconds; the machine was busy with other work. Its code is correct: scored again three times, it passed every time. The run is recorded as it was.
+
+What was run: Claude Code 2.1.336 with `claude-sonnet-5-5`, and Codex CLI 0.174.0 with `gpt-6.1-terra` at its default reasoning effort, without the configuration of the person running it. Both in the sandbox, against 4.3.1 and 4.4.1 from npm, on 3 Dec 2026. Other work ran on the machine, so times are not comparable; turns and tokens are not affected.
+
+The [notes on this run](https://github.com/expressots/benchmark/blob/main/agent/results/2026-12-03-build-tasks.md) and every run record are in [`agent/results`](https://github.com/expressots/benchmark/tree/main/agent/results).
 
 ## HTTP comparison, 2026
 
@@ -250,6 +284,6 @@ In conclusion, making an informed choice of a framework involves a nuanced under
 
 ### References
 
-- Benchmark source code can be found here: [Benchmark](https://github.com/expressots/expressots/tree/main/benchmark)
+- The 2024 test's code is no longer kept. The current harnesses, servers and recorded runs are in [expressots/benchmark](https://github.com/expressots/benchmark).
 
 Happy coding 🎉 🎉 🎉 
